@@ -1,0 +1,84 @@
+<template>
+  <lightning-card title="Patient 360">
+    <lightning-tabset>
+
+      <!-- Appointments Tab -->
+      <lightning-tab label="Appointments" onactive={handleAppointmentsActive}>
+        <template lwc:if={appointmentsLoaded}>
+          <template lwc:if={apptIsLoading}>
+            <lightning-spinner alternative-text="Loading appointments" size="small"></lightning-spinner>
+          </template>
+          <template lwc:elseif={apptError}>
+            <div class="slds-text-color_error slds-m-around_small">{apptError}</div>
+          </template>
+          <template lwc:elseif={apptRecords}>
+            <lightning-datatable
+              key-field="Id"
+              data={apptRecords}
+              columns={apptColumns}>
+            </lightning-datatable>
+          </template>
+        </template>
+      </lightning-tab>
+
+      <!-- Medical Records Tab -->
+      <lightning-tab label="Medical Records" onactive={handleMedicalActive}>
+        <template lwc:if={medicalLoaded}>
+          <template lwc:if={medIsLoading}>
+            <lightning-spinner alternative-text="Loading medical records" size="small"></lightning-spinner>
+          </template>
+          <template lwc:elseif={medError}>
+            <div class="slds-text-color_error slds-m-around_small">{medError}</div>
+          </template>
+          <template lwc:elseif={medRecords}>
+            <lightning-datatable
+              key-field="Id"
+              data={medRecords}
+              columns={medColumns}>
+            </lightning-datatable>
+          </template>
+        </template>
+      </lightning-tab>
+
+      <!-- Billing Tab -->
+      <lightning-tab label="Billing Summary" onactive={handleBillingActive}>
+        <template lwc:if={billingLoaded}>
+          <template lwc:if={billIsLoading}>
+            <lightning-spinner alternative-text="Loading billing" size="small"></lightning-spinner>
+          </template>
+          <template lwc:elseif={billError}>
+            <div class="slds-text-color_error slds-m-around_small">{billError}</div>
+          </template>
+          <template lwc:elseif={billRecords}>
+            <lightning-datatable
+              key-field="Id"
+              data={billRecords}
+              columns={billColumns}
+              enable-inline-edit>
+            </lightning-datatable>
+          </template>
+        </template>
+      </lightning-tab>
+
+      <!-- Prescriptions Tab -->
+      <lightning-tab label="Prescriptions" onactive={handlePrescriptionsActive}>
+        <template lwc:if={prescriptionsLoaded}>
+          <template lwc:if={rxIsLoading}>
+            <lightning-spinner alternative-text="Loading prescriptions" size="small"></lightning-spinner>
+          </template>
+          <template lwc:elseif={rxError}>
+            <div class="slds-text-color_error slds-m-around_small">{rxError}</div>
+          </template>
+          <template lwc:elseif={rxRecords}>
+            <lightning-datatable
+              key-field="Id"
+              data={rxRecords}
+              columns={rxColumns}>
+            </lightning-datatable>
+          </template>
+        </template>
+      </lightning-tab>
+
+    </lightning-tabset>
+  </lightning-card>
+</template>

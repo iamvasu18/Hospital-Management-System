@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+.slds-notify_alert {
+  border-radius: 0.25rem;
+  margin-bottom: 0.75rem;
+}

@@ -1,0 +1,144 @@
+.slot-picker-container {
+  padding: 0.75rem;
+  font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+}
+
+/* Week navigation bar */
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.week-label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--lwc-colorTextDefault, #181818);
+  flex: 1;
+  text-align: center;
+}
+
+/* Calendar grid: 1 time-label col + 5 day cols */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 3.5rem repeat(5, 1fr);
+  gap: 4px;
+  overflow-x: auto;
+}
+
+/* Column headers */
+.time-col-header {
+  /* empty top-left corner */
+}
+.day-header {
+  text-align: center;
+  background: var(--lwc-colorBackground, #f3f3f3);
+  border-radius: 4px;
+  padding: 0.25rem 0;
+}
+.day-name {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--lwc-colorTextLabel, #444);
+}
+.day-date {
+  font-size: 0.75rem;
+  color: var(--lwc-colorTextWeak, #777);
+}
+
+/* Time label column */
+.time-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--lwc-colorTextWeak, #777);
+  white-space: nowrap;
+}
+
+/* Slot tiles */
+.slot-tile {
+  border-radius: 4px;
+  padding: 0.2rem 0.25rem;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4rem;
+  transition: filter 0.1s ease, transform 0.1s ease;
+  border: 1px solid transparent;
+}
+.slot-tile:focus {
+  outline: 2px solid var(--lwc-colorBorderFocus, #0070d2);
+  outline-offset: 2px;
+}
+.slot-available {
+  background: #d4edda;
+  border-color: #28a745;
+  color: #155724;
+}
+.slot-available:hover {
+  filter: brightness(0.93);
+  transform: scale(1.03);
+}
+.slot-booked {
+  background: #e2e3e5;
+  border-color: #adb5bd;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+.slot-selected {
+  background: #0070d2;
+  border-color: #005cbf;
+  color: #ffffff;
+}
+.slot-time {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.slot-status {
+  font-size: 0.6rem;
+  margin-top: 1px;
+  opacity: 0.85;
+}
+
+/* Error box */
+.error-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fdecea;
+  border: 1px solid #c0392b;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  color: #c0392b;
+}
+.error-text {
+  font-size: 0.875rem;
+}
+
+/* No slots message */
+.no-slots {
+  text-align: center;
+  color: var(--lwc-colorTextWeak, #777);
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+/* Selected slot summary */
+.selected-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.5rem 0.75rem;
+  background: #e8f4fd;
+  border: 1px solid #0070d2;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: #032d60;
+}

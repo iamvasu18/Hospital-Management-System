@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": 580,
+  "order": 8,
+  "metadataType": "ApexClass",
+  "operation": "create",
+  "componentName": "Patient360Controller",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "body": "public with sharing class Patient360Controller {\n\n    @AuraEnabled(cacheable=true)\n    public static List<Appointment__c> getPatientAppointments(Id patientId) {\n        try {\n            return [\n                SELECT Id, Appointment_Date__c, Appointment_Time__c, Status__c,\n                       Consultation_Type__c, Doctor__r.Name, Notes__c\n                FROM Appointment__c\n                WHERE Patient__c = :patientId\n                ORDER BY Appointment_Date__c DESC\n                LIMIT 50\n            ];\n        } catch (Exception e) {\n            throw new AuraHandledException(e.getMessage());\n        }\n    }\n\n    @AuraEnabled(cacheable=true)\n    public static List<Medical_Record__c> getPatientMedicalRecords(Id patientId) {\n        try {\n            return [\n                SELECT Id, Diagnosis__c, Prescription__c, Lab_Results__c,\n                       Treatment_History__c, Record_Status__c, CreatedDate\n                FROM Medical_Record__c\n                WHERE Appointment__r.Patient__c = :patientId\n                ORDER BY CreatedDate DESC\n                LIMIT 50\n            ];\n        } catch (Exception e) {\n            throw new AuraHandledException(e.getMessage());\n        }\n    }\n\n    @AuraEnabled(cacheable=true)\n    public static List<Billing__c> getPatientBilling(Id patientId) {\n        try {\n            return [\n                SELECT Id, Total_Charges__c, Amount_Paid__c, Outstanding_Amount__c,\n                       Payment_Status__c, Insurance_Coverage__c, CreatedDate\n                FROM Billing__c\n                WHERE Patient__c = :patientId\n                ORDER BY CreatedDate DESC\n                LIMIT 50\n            ];\n        } catch (Exception e) {\n            throw new AuraHandledException(e.getMessage());\n        }\n    }\n\n    @AuraEnabled(cacheable=true)\n    public static List<Pharmacy_Order__c> getPatientPrescriptions(Id patientId) {\n        try {\n            return [\n                SELECT Id, Medication_List__c, Order_Status__c, Dispensed_Date__c, CreatedDate\n                FROM Pharmacy_Order__c\n                WHERE Medical_Record__r.Appointment__r.Patient__c = :patientId\n                AND Order_Status__c NOT IN ('Dispensed', 'Cancelled')\n                ORDER BY CreatedDate DESC\n                LIMIT 50\n            ];\n        } catch (Exception e) {\n            throw new AuraHandledException(e.getMessage());\n        }\n    }\n}",
+    "apiVersion": 59
+  }
+}

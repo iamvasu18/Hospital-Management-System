@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "planId": 51,
+  "title": "Patient Portal LWC Suite — Vitals Capture, Slot Picker & Patient 360 (Existing Schema Only)",
+  "description": "Deploys three Apex controllers with paired test classes and three LWC bundles — all built on the existing org schema. PatientVitalsController reads/writes Medical_Record__c (linked to Appointment__c). DoctorSlotPickerController queries Appointment__c for booked slots. Patient360Controller exposes four cacheable methods for Appointments, Medical Records, Billing, and Pharmacy Orders. The Screen Flow hosts the vitals LWC passing the Appointment ID. No new CustomObject or CustomField steps are included.",
+  "status": "partially_failed",
+  "steps": [
+    {
+      "id": 573,
+      "order": 1,
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "PatientVitalsController",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 574,
+      "order": 2,
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "PatientVitalsController_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 575,
+      "order": 3,
+      "metadataType": "LightningComponentBundle",
+      "operation": "create",
+      "componentName": "patientVitalsCapture",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 576,
+      "order": 4,
+      "metadataType": "Flow",
+      "operation": "update",
+      "componentName": "Patient_Registration_Vitals_Flow",
+      "objectName": null,
+      "status": "pending"
+    },
+    {
+      "id": 577,
+      "order": 5,
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "DoctorSlotPickerController",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 578,
+      "order": 6,
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "DoctorSlotPickerController_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 579,
+      "order": 7,
+      "metadataType": "LightningComponentBundle",
+      "operation": "create",
+      "componentName": "doctorSlotPicker",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 580,
+      "order": 8,
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "Patient360Controller",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 581,
+      "order": 9,
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "Patient360Controller_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 582,
+      "order": 10,
+      "metadataType": "LightningComponentBundle",
+      "operation": "create",
+      "componentName": "patient360View",
+      "objectName": null,
+      "status": "deployed"
+    }
+  ]
+}

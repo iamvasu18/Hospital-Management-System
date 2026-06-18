@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": 573,
+  "order": 1,
+  "metadataType": "ApexClass",
+  "operation": "create",
+  "componentName": "PatientVitalsController",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "body": "public with sharing class PatientVitalsController {\n\n    @AuraEnabled(cacheable=true)\n    public static Medical_Record__c getExistingMedicalRecord(Id appointmentId) {\n        List<Medical_Record__c> records = [\n            SELECT Id, Diagnosis__c, Prescription__c, Lab_Results__c,\n                   Treatment_History__c, Record_Status__c\n            FROM Medical_Record__c\n            WHERE Appointment__c = :appointmentId\n            ORDER BY CreatedDate DESC\n            LIMIT 1\n        ];\n        return records.isEmpty() ? null : records[0];\n    }\n\n    @AuraEnabled\n    public static Id saveMedicalRecord(\n        Id appointmentId,\n        String diagnosis,\n        String prescription,\n        String labResults,\n        String treatmentHistory,\n        String recordStatus\n    ) {\n        Medical_Record__c record;\n\n        List<Medical_Record__c> existing = [\n            SELECT Id\n            FROM Medical_Record__c\n            WHERE Appointment__c = :appointmentId\n            ORDER BY CreatedDate DESC\n            LIMIT 1\n        ];\n\n        if (existing.isEmpty()) {\n            record = new Medical_Record__c(\n                Appointment__c = appointmentId,\n                Diagnosis__c = diagnosis,\n                Prescription__c = prescription,\n                Lab_Results__c = labResults,\n                Treatment_History__c = treatmentHistory,\n                Record_Status__c = recordStatus\n            );\n        } else {\n            record = new Medical_Record__c(\n                Id = existing[0].Id,\n                Diagnosis__c = diagnosis,\n                Prescription__c = prescription,\n                Lab_Results__c = labResults,\n                Treatment_History__c = treatmentHistory,\n                Record_Status__c = recordStatus\n            );\n        }\n\n        try {\n            upsert record;\n        } catch (DmlException e) {\n            throw new AuraHandledException(e.getDmlMessage(0));\n        }\n\n        return record.Id;\n    }\n}",
+    "apiVersion": 59
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": 576,
+  "order": 4,
+  "metadataType": "Flow",
+  "operation": "update",
+  "componentName": "Patient_Registration_Vitals_Flow",
+  "objectName": null,
+  "status": "pending",
+  "definition": {
+    "label": "Patient Registration Vitals Flow",
+    "start": {
+      "connector": {
+        "targetReference": "Vitals_Capture_Screen"
+      },
+      "locationX": 50,
+      "locationY": 50
+    },
+    "status": "Draft",
+    "screens": [
+      {
+        "name": "Vitals_Capture_Screen",
+        "label": "Capture Patient Vitals",
+        "fields": [
+          {
+            "name": "patientVitalsCaptureComponent",
+            "fieldType": "ComponentInstance",
+            "extensionName": "c:patientVitalsCapture"
+          }
+        ],
+        "allowBack": false,
+        "locationX": 176,
+        "locationY": 258,
+        "allowPause": false,
+        "showFooter": true,
+        "showHeader": true,
+        "allowFinish": true
+      }
+    ],
+    "variables": [
+      {
+        "name": "recordId",
+        "isInput": true,
+        "dataType": "String",
+        "isOutput": false
+      }
+    ],
+    "apiVersion": 66,
+    "processType": "Flow",
+    "interviewLabel": "Patient Registration Vitals Flow {!$Flow.CurrentDateTime}"
+  }
+}

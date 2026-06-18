@@ -1,0 +1,82 @@
+<template>
+  <div class="slot-picker-container">
+    <!-- Spinner while loading -->
+    <template lwc:if={isLoading}>
+      <lightning-spinner alternative-text="Loading slots" size="medium"></lightning-spinner>
+    </template>
+
+    <!-- Error message -->
+    <template lwc:if={errorMessage}>
+      <div class="error-box">
+        <lightning-icon icon-name="utility:error" variant="error" size="small"></lightning-icon>
+        <span class="error-text">{errorMessage}</span>
+      </div>
+    </template>
+
+    <!-- Week navigation -->
+    <div class="week-nav">
+      <lightning-button
+        label="← Prev Week"
+        onclick={handlePrevWeek}
+        disabled={isLoading}>
+      </lightning-button>
+      <span class="week-label">{weekLabel}</span>
+      <lightning-button
+        label="Next Week →"
+        onclick={handleNextWeek}
+        disabled={isLoading}>
+      </lightning-button>
+    </div>
+
+    <!-- Calendar grid -->
+    <template lwc:if={hasSlots}>
+      <div class="calendar-grid">
+        <!-- Day column headers -->
+        <div class="time-col-header"></div>
+        <template for:each={dayColumns} for:item="day">
+          <div key={day.key} class="day-header">
+            <div class="day-name">{day.name}</div>
+            <div class="day-date">{day.date}</div>
+          </div>
+        </template>
+
+        <!-- Time slot rows -->
+        <template for:each={timeSlotRows} for:item="row">
+          <div key={row.time} class="time-label">{row.time}</div>
+          <template for:each={row.cells} for:item="cell">
+            <div
+              key={cell.key}
+              class={cell.cssClass}
+              data-date={cell.date}
+              data-time={cell.time}
+              data-booked={cell.booked}
+              onclick={handleSlotClick}
+              role="button"
+              tabindex="0">
+              <span class="slot-time">{cell.time}</span>
+              <template lwc:if={cell.booked}>
+                <span class="slot-status">Booked</span>
+              </template>
+              <template lwc:else>
+                <span class="slot-status">Available</span>
+              </template>
+            </div>
+          </template>
+        </template>
+      </div>
+    </template>
+
+    <!-- No slots placeholder (loaded but no data) -->
+    <template lwc:if={showNoSlots}>
+      <p class="no-slots">No slot data available for this week.</p>
+    </template>
+
+    <!-- Selected slot summary -->
+    <template lwc:if={hasSelectedSlot}>
+      <div class="selected-summary">
+        <lightning-icon icon-name="utility:check" variant="success" size="small"></lightning-icon>
+        <span>Selected: <strong>{selectedSlotLabel}</strong></span>
+      </div>
+    </template>
+  </div>
+</template>
