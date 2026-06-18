@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": 487,
+  "order": 4,
+  "metadataType": "CustomObject",
+  "operation": "update",
+  "componentName": "Medical_Record__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Medical Record",
+    "nameField": {
+      "type": "AutoNumber",
+      "label": "Medical Record Name",
+      "displayFormat": "MR-{0000}"
+    },
+    "description": "Tracks patient medical records including diagnosis, prescriptions, lab results, and treatment history.",
+    "pluralLabel": "Medical Records",
+    "sharingModel": "ControlledByParent",
+    "enableReports": true,
+    "deploymentStatus": "Deployed",
+    "enableActivities": true
+  }
+}

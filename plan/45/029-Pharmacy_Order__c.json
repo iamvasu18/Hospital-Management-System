@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": 512,
+  "order": 29,
+  "metadataType": "CustomTab",
+  "operation": "create",
+  "componentName": "Pharmacy_Order__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Pharmacy Orders",
+    "motif": "Custom23: Jar",
+    "customObject": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": 494,
+  "order": 11,
+  "metadataType": "ApexClass",
+  "operation": "update",
+  "componentName": "BillingInsuranceClaimHandler",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "body": "public with sharing class BillingInsuranceClaimHandler {\n    \n    public static void handleInsuranceApproval(List<Billing__c> newBillings, Map<Id, Billing__c> oldBillingMap) {\n        List<Id> approvedBillingIds = new List<Id>();\n        \n        for (Billing__c billing : newBillings) {\n            Billing__c oldBilling = oldBillingMap.get(billing.Id);\n            \n            // Check if billing was just approved for insurance claim\n            if (billing.Approved_for_Insurance_Claim__c && \n                !oldBilling.Approved_for_Insurance_Claim__c &&\n                billing.Claim_Status__c == 'Not_Submitted') {\n                \n                approvedBillingIds.add(billing.Id);\n                System.debug('Billing approved for insurance claim: ' + billing.Id);\n            }\n        }\n        \n        // Queue insurance claim submissions for approved billings\n        if (!approvedBillingIds.isEmpty()) {\n            try {\n                InsuranceClaimSubmissionQueue claimJob = new InsuranceClaimSubmissionQueue(approvedBillingIds);\n                System.enqueueJob(claimJob);\n                System.debug('Queued insurance claim submission for ' + approvedBillingIds.size() + ' billings');\n            } catch (Exception e) {\n                System.debug(LoggingLevel.ERROR, 'Failed to queue insurance claim job: ' + e.getMessage());\n            }\n        }\n    }\n}",
+    "apiVersion": 59
+  }
+}

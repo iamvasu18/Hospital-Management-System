@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Billing Line Item</label>
+    <nameField>
+        <type>AutoNumber</type>
+        <label>Billing Line Item Name</label>
+        <displayFormat>BLI-{0000}</displayFormat>
+    </nameField>
+    <pluralLabel>Billing Line Items</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <enableReports>true</enableReports>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+</CustomObject>

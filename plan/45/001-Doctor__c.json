@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": 484,
+  "order": 1,
+  "metadataType": "CustomObject",
+  "operation": "update",
+  "componentName": "Doctor__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Doctor",
+    "nameField": {
+      "type": "Text",
+      "label": "Doctor Name"
+    },
+    "description": "Stores doctor profile and availability information for the Hospital Management package.",
+    "pluralLabel": "Doctors",
+    "sharingModel": "ReadWrite",
+    "enableReports": true,
+    "deploymentStatus": "Deployed",
+    "enableActivities": true
+  }
+}

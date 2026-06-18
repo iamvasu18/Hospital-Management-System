@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": 496,
+  "order": 13,
+  "metadataType": "ApexClass",
+  "operation": "update",
+  "componentName": "MedicalRecordTriggerHandler",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "body": "public with sharing class MedicalRecordTriggerHandler extends TriggerHandler {\n    \n    protected override void afterInsert() {\n        handleChronicDiseaseFollowUp((List<Medical_Record__c>) Trigger.new);\n    }\n    \n    private static void handleChronicDiseaseFollowUp(List<Medical_Record__c> medicalRecords) {\n        // Step 1: Collect Medical Records that need follow-up\n        Set<Id> appointmentIds = new Set<Id>();\n        List<Medical_Record__c> chronicRecords = new List<Medical_Record__c>();\n        \n        for (Medical_Record__c record : medicalRecords) {\n            if (record.Treatment_Type__c == 'Chronic_Disease_Management' && \n                record.Follow_Up_Created__c == false && \n                record.Appointment__c != null) {\n                chronicRecords.add(record);\n                appointmentIds.add(record.Appointment__c);\n            }\n        }\n        \n        if (chronicRecords.isEmpty()) {\n            return;\n        }\n        \n        // Step 2: Query related Appointments for Patient and Doctor info\n        Map<Id, Appointment__c> appointmentMap = new Map<Id, Appointment__c>(\n            [SELECT Id, Patient__c, Doctor__c \n             FROM Appointment__c \n             WHERE Id IN :appointmentIds]\n        );\n        \n        // Step 3: Build follow-up appointments and update records\n        List<Appointment__c> followUpAppointments = new List<Appointment__c>();\n        List<Medical_Record__c> recordsToUpdate = new List<Medical_Record__c>();\n        \n        Date followUpDate = Date.today().addDays(7);\n        \n        for (Medical_Record__c record : chronicRecords) {\n            Appointment__c originalAppt = appointmentMap.get(record.Appointment__c);\n            if (originalAppt != null) {\n                // Create follow-up appointment\n                followUpAppointments.add(new Appointment__c(\n                    Patient__c = originalAppt.Patient__c,\n                    Doctor__c = originalAppt.Doctor__c,\n                    Appointment_Date__c = followUpDate,\n                    Status__c = 'Scheduled',\n                    Consultation_Type__c = 'Follow-up - Chronic Disease'\n                ));\n                \n                // Mark record as having follow-up created\n                record.Follow_Up_Created__c = true;\n                recordsToUpdate.add(record);\n            }\n        }\n        \n        // Step 4: Bulk DML operations\n        if (!followUpAppointments.isEmpty()) {\n            insert followUpAppointments;\n        }\n        \n        if (!recordsToUpdate.isEmpty()) {\n            update recordsToUpdate;\n        }\n    }\n}",
+    "apiVersion": 59
+  }
+}

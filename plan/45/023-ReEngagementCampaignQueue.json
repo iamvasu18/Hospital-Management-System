@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": 506,
+  "order": 23,
+  "metadataType": "ApexClass",
+  "operation": "update",
+  "componentName": "ReEngagementCampaignQueue",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "body": "public with sharing class ReEngagementCampaignQueue implements Queueable {\n    private List<Id> patientIds;\n    private Integer batchSize;\n    \n    public ReEngagementCampaignQueue() {\n        this.batchSize = 50;\n    }\n    \n    public ReEngagementCampaignQueue(List<Id> patientIds) {\n        this.patientIds = patientIds;\n        this.batchSize = 50;\n    }\n    \n    public void execute(QueueableContext context) {\n        try {\n            List<Patient__c> dormantPatients;\n            \n            if (patientIds != null && !patientIds.isEmpty()) {\n                dormantPatients = [SELECT Id, Name, Email__c, Phone_Number__c\n                                 FROM Patient__c \n                                 WHERE Id IN :patientIds\n                                 LIMIT :batchSize];\n            } else {\n                dormantPatients = [SELECT Id, Name, Email__c, Phone_Number__c\n                                 FROM Patient__c\n                                 LIMIT :batchSize];\n            }\n            \n            if (dormantPatients.isEmpty()) {\n                System.debug('No patients found for re-engagement campaign');\n                return;\n            }\n            \n            // Process re-engagement for each patient\n            Integer emailCount = 0;\n            for (Patient__c patient : dormantPatients) {\n                if (String.isNotBlank(patient.Email__c)) {\n                    System.debug('Processing re-engagement for patient: ' + patient.Name + ' (' + patient.Email__c + ')');\n                    emailCount++;\n                }\n            }\n            \n            System.debug('Re-engagement campaign processed ' + dormantPatients.size() + ' patients, ' + emailCount + ' with valid emails');\n            \n            // Check if more patients need processing and chain if necessary\n            List<Patient__c> remainingPatients = [SELECT Id FROM Patient__c \n                                                WHERE Id NOT IN :new Map<Id, Patient__c>(dormantPatients).keySet()\n                                                LIMIT 1];\n            \n            if (!remainingPatients.isEmpty()) {\n                System.debug('Chaining queueable job to process remaining patients');\n                ReEngagementCampaignQueue nextJob = new ReEngagementCampaignQueue();\n                System.enqueueJob(nextJob);\n            }\n            \n        } catch (Exception e) {\n            System.debug(LoggingLevel.ERROR, 'ReEngagementCampaignQueue error: ' + e.getMessage());\n            System.debug(LoggingLevel.ERROR, 'Stack trace: ' + e.getStackTraceString());\n        }\n    }\n}",
+    "apiVersion": 59
+  }
+}

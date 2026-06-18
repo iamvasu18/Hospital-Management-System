@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <tabs>standard-home</tabs>
+    <tabs>Doctor__c</tabs>
+    <tabs>Billing__c</tabs>
+    <tabs>Billing_Line_Item__c</tabs>
+    <tabs>Medical_Record__c</tabs>
+    <tabs>Pharmacy_Order__c</tabs>
+    <label>Hospital Management</label>
+    <uiType>Lightning</uiType>
+    <navType>Standard</navType>
+    <formFactors>Large</formFactors>
+    <formFactors>Small</formFactors>
+    <defaultLandingTab>standard-home</defaultLandingTab>
+</CustomApplication>

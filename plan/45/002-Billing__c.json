@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": 485,
+  "order": 2,
+  "metadataType": "CustomObject",
+  "operation": "update",
+  "componentName": "Billing__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Billing",
+    "nameField": {
+      "type": "AutoNumber",
+      "label": "Billing Name",
+      "displayFormat": "BILL-{0000}"
+    },
+    "description": "Tracks billing records for hospital patients, including charges, payments, and insurance claims.",
+    "pluralLabel": "Billings",
+    "sharingModel": "ReadWrite",
+    "enableReports": true,
+    "deploymentStatus": "Deployed",
+    "enableActivities": true
+  }
+}

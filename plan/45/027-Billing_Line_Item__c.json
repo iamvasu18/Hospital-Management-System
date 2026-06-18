@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": 510,
+  "order": 27,
+  "metadataType": "CustomTab",
+  "operation": "create",
+  "componentName": "Billing_Line_Item__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Billing Line Items",
+    "motif": "Custom26: Form",
+    "customObject": true
+  }
+}

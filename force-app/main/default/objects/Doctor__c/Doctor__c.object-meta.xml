@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Doctor</label>
+    <nameField>
+        <type>Text</type>
+        <label>Doctor Name</label>
+    </nameField>
+    <description>Stores doctor profile and availability information for the Hospital Management package.</description>
+    <pluralLabel>Doctors</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <enableReports>true</enableReports>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>true</enableActivities>
+</CustomObject>

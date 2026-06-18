@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": 509,
+  "order": 26,
+  "metadataType": "CustomTab",
+  "operation": "create",
+  "componentName": "Billing__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Billings",
+    "motif": "Custom6: Cart",
+    "customObject": true
+  }
+}

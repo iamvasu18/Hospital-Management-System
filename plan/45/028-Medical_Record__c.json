@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": 511,
+  "order": 28,
+  "metadataType": "CustomTab",
+  "operation": "create",
+  "componentName": "Medical_Record__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Medical Records",
+    "motif": "Custom19: Note",
+    "customObject": true
+  }
+}

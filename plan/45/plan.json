@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "planId": 45,
+  "title": "Hospital Management Managed Package (2GP) — v1.0.0",
+  "description": "Packages the Hospital Management application as a Salesforce 2nd Generation Managed Package (namespace: HospMgmt, API v59.0). Includes 5 custom objects (Billing__c, Billing_Line_Item__c, Doctor__c, Medical_Record__c, Pharmacy_Order__c) with all their fields, 18 Apex classes (trigger handlers, batch, scheduler, queueables, notification service), 5 custom tabs, and a renamed Lightning App (Hospital Management). Excludes Patient__c, Appointment__c, Ward_Room__c, and the devedapp-namespaced utility classes.",
+  "status": "deployed",
+  "steps": [
+    {
+      "id": 484,
+      "order": 1,
+      "metadataType": "CustomObject",
+      "operation": "update",
+      "componentName": "Doctor__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 485,
+      "order": 2,
+      "metadataType": "CustomObject",
+      "operation": "update",
+      "componentName": "Billing__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 486,
+      "order": 3,
+      "metadataType": "CustomObject",
+      "operation": "update",
+      "componentName": "Billing_Line_Item__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 487,
+      "order": 4,
+      "metadataType": "CustomObject",
+      "operation": "update",
+      "componentName": "Medical_Record__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 488,
+      "order": 5,
+      "metadataType": "CustomObject",
+      "operation": "update",
+      "componentName": "Pharmacy_Order__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 489,
+      "order": 6,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "TriggerHandler",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 490,
+      "order": 7,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "TriggerHandler_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 491,
+      "order": 8,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "AppointmentTriggerHandler",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 492,
+      "order": 9,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "AppointmentTriggerHandler_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 493,
+      "order": 10,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "BillingTriggerHandler",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 494,
+      "order": 11,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "BillingInsuranceClaimHandler",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 495,
+      "order": 12,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "BillingInsuranceClaimHandler_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 496,
+      "order": 13,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "MedicalRecordTriggerHandler",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 497,
+      "order": 14,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "MedicalRecordPrescriptionHandler",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 498,
+      "order": 15,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "NotificationService",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 499,
+      "order": 16,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "NotificationService_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 500,
+      "order": 17,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "DormantPatientBatch",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 501,
+      "order": 18,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "DormantPatientBatch_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 502,
+      "order": 19,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "DormantPatientScheduler",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 503,
+      "order": 20,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "DormantPatientScheduler_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 504,
+      "order": 21,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "InsuranceClaimSubmissionQueue",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 505,
+      "order": 22,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "InsuranceClaimSubmissionQueue_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 506,
+      "order": 23,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "ReEngagementCampaignQueue",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 507,
+      "order": 24,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "ReEngagementCampaignQueue_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 508,
+      "order": 25,
+      "metadataType": "CustomTab",
+      "operation": "create",
+      "componentName": "Doctor__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 509,
+      "order": 26,
+      "metadataType": "CustomTab",
+      "operation": "create",
+      "componentName": "Billing__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 510,
+      "order": 27,
+      "metadataType": "CustomTab",
+      "operation": "create",
+      "componentName": "Billing_Line_Item__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 511,
+      "order": 28,
+      "metadataType": "CustomTab",
+      "operation": "create",
+      "componentName": "Medical_Record__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 512,
+      "order": 29,
+      "metadataType": "CustomTab",
+      "operation": "create",
+      "componentName": "Pharmacy_Order__c",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 513,
+      "order": 30,
+      "metadataType": "CustomApplication",
+      "operation": "update",
+      "componentName": "Hospital_Management",
+      "objectName": null,
+      "status": "deployed"
+    }
+  ]
+}
