@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "planId": 53,
+  "title": "patientVitalsCapture — Add Phone Number Field",
+  "description": "Adds a Phone Number field to the patientVitalsCapture LWC by: (1) adding getPatientPhone and updatePatientPhone AuraEnabled methods to PatientVitalsController that query and update Patient__c.Phone_Number__c via the Appointment__c.Patient__c relationship; (2) updating the LWC to wire getPatientPhone reactively using appointmentId, display the phone in a lightning-input of type=tel, and save changes via updatePatientPhone on the existing Save Vitals button; (3) updating the test class to cover both new Apex methods.",
+  "status": "deployed",
+  "steps": [
+    {
+      "id": 586,
+      "order": 1,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "PatientVitalsController",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 587,
+      "order": 2,
+      "metadataType": "ApexClass",
+      "operation": "update",
+      "componentName": "PatientVitalsController_Test",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 588,
+      "order": 3,
+      "metadataType": "LightningComponentBundle",
+      "operation": "update",
+      "componentName": "patientVitalsCapture",
+      "objectName": null,
+      "status": "deployed"
+    }
+  ]
+}

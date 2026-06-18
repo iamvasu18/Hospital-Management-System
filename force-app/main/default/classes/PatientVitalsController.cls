@@ -60,4 +60,49 @@ public with sharing class PatientVitalsController {
 
         return record.Id;
     }
+
+    @AuraEnabled(cacheable=true)
+    public static String getPatientPhone(Id appointmentId) {
+        if (appointmentId == null) return null;
+
+        List<Appointment__c> appts = [
+            SELECT Patient__r.Phone_Number__c
+            FROM Appointment__c
+            WHERE Id = :appointmentId
+            LIMIT 1
+        ];
+
+        if (appts.isEmpty() || appts[0].Patient__r == null) return null;
+
+        return appts[0].Patient__r.Phone_Number__c;
+    }
+
+    @AuraEnabled
+    public static void updatePatientPhone(Id appointmentId, String phoneNumber) {
+        if (appointmentId == null) {
+            throw new AuraHandledException('Appointment ID is required.');
+        }
+
+        List<Appointment__c> appts = [
+            SELECT Patient__c
+            FROM Appointment__c
+            WHERE Id = :appointmentId
+            LIMIT 1
+        ];
+
+        if (appts.isEmpty() || appts[0].Patient__c == null) {
+            throw new AuraHandledException('No patient found for this appointment.');
+        }
+
+        Patient__c patient = new Patient__c(
+            Id = appts[0].Patient__c,
+            Phone_Number__c = phoneNumber
+        );
+
+        try {
+            update patient;
+        } catch (DmlException e) {
+            throw new AuraHandledException(e.getDmlMessage(0));
+        }
+    }
 }
