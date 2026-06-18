@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": 502,
+  "order": 19,
+  "metadataType": "ApexClass",
+  "operation": "update",
+  "componentName": "DormantPatientScheduler",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "body": "public with sharing class DormantPatientScheduler implements Schedulable {\n    \n    public void execute(SchedulableContext sc) {\n        try {\n            System.debug('Starting scheduled dormant patient batch job');\n            \n            // Execute the batch job with batch size of 200\n            DormantPatientBatch batchJob = new DormantPatientBatch();\n            Database.executeBatch(batchJob, 200);\n            \n            System.debug('DormantPatientBatch job queued successfully');\n            \n        } catch (Exception e) {\n            System.debug(LoggingLevel.ERROR, 'Error starting DormantPatientBatch: ' + e.getMessage());\n            System.debug(LoggingLevel.ERROR, 'Stack trace: ' + e.getStackTraceString());\n            \n            // Send error notification to administrators\n            NotificationService.sendAdminNotification(\n                'Failed to start scheduled dormant patient batch job: ' + e.getMessage(),\n                true\n            );\n        }\n    }\n    \n    // Utility method to schedule the job (can be called from anonymous Apex or setup)\n    public static String scheduleJob() {\n        // CRON expression for 11 PM daily: '0 0 23 * * ?'\n        // Format: Seconds Minutes Hours Day_of_month Month Day_of_week Optional_year\n        String cronExpression = '0 0 23 * * ?';\n        String jobName = 'Nightly Dormant Patient Check ' + DateTime.now().format('yyyy-MM-dd HH:mm:ss');\n        \n        DormantPatientScheduler scheduler = new DormantPatientScheduler();\n        String jobId = System.schedule(jobName, cronExpression, scheduler);\n        \n        System.debug('Scheduled dormant patient job with ID: ' + jobId);\n        System.debug('Job will run daily at 11 PM');\n        \n        return jobId;\n    }\n    \n    // Utility method to abort existing scheduled jobs\n    public static void abortScheduledJobs() {\n        List<CronTrigger> scheduledJobs = [SELECT Id, CronJobDetail.Name \n                                         FROM CronTrigger \n                                         WHERE CronJobDetail.Name LIKE 'Nightly Dormant Patient Check%'];\n        \n        for (CronTrigger job : scheduledJobs) {\n            System.abortJob(job.Id);\n            System.debug('Aborted scheduled job: ' + job.CronJobDetail.Name);\n        }\n    }\n}",
+    "apiVersion": 59
+  }
+}

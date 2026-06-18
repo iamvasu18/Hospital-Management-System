@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": 508,
+  "order": 25,
+  "metadataType": "CustomTab",
+  "operation": "create",
+  "componentName": "Doctor__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Doctors",
+    "motif": "Custom13: Head",
+    "customObject": true
+  }
+}

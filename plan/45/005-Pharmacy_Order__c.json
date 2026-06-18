@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": 488,
+  "order": 5,
+  "metadataType": "CustomObject",
+  "operation": "update",
+  "componentName": "Pharmacy_Order__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Pharmacy Order",
+    "nameField": {
+      "type": "AutoNumber",
+      "label": "Pharmacy Order Name",
+      "displayFormat": "RX-{0000}"
+    },
+    "description": "Tracks pharmacy orders linked to medical records, including medication details and dispensing status.",
+    "pluralLabel": "Pharmacy Orders",
+    "sharingModel": "ReadWrite",
+    "enableReports": true,
+    "deploymentStatus": "Deployed",
+    "enableActivities": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": 513,
+  "order": 30,
+  "metadataType": "CustomApplication",
+  "operation": "update",
+  "componentName": "Hospital_Management",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "tabs": [
+      "standard-home",
+      "Doctor__c",
+      "Billing__c",
+      "Billing_Line_Item__c",
+      "Medical_Record__c",
+      "Pharmacy_Order__c"
+    ],
+    "label": "Hospital Management",
+    "uiType": "Lightning",
+    "navType": "Standard",
+    "formFactors": [
+      "Large",
+      "Small"
+    ],
+    "defaultLandingTab": "standard-home"
+  }
+}

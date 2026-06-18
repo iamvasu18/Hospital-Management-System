@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": 486,
+  "order": 3,
+  "metadataType": "CustomObject",
+  "operation": "update",
+  "componentName": "Billing_Line_Item__c",
+  "objectName": null,
+  "status": "deployed",
+  "definition": {
+    "label": "Billing Line Item",
+    "nameField": {
+      "type": "AutoNumber",
+      "label": "Billing Line Item Name",
+      "displayFormat": "BLI-{0000}"
+    },
+    "pluralLabel": "Billing Line Items",
+    "sharingModel": "ReadWrite",
+    "enableReports": true,
+    "deploymentStatus": "Deployed",
+    "enableActivities": false
+  }
+}
